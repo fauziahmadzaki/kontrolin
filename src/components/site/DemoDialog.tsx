@@ -21,6 +21,7 @@ import {
 
 type DemoContextValue = {
   openDemo: () => void
+  openDemoForPlan: (planName: string) => void
 }
 
 const DemoContext = createContext<DemoContextValue | null>(null)
@@ -35,31 +36,50 @@ export function useDemo() {
 
 export function DemoProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
-  const openDemo = useCallback(() => setOpen(true), [])
+  const [planName, setPlanName] = useState<string | null>(null)
+  const openDemo = useCallback(() => {
+    setPlanName(null)
+    setOpen(true)
+  }, [])
+  const openDemoForPlan = useCallback((nextPlanName: string) => {
+    setPlanName(nextPlanName)
+    setOpen(true)
+  }, [])
   const closeDemo = useCallback(() => setOpen(false), [])
-  const value = useMemo(() => ({ openDemo }), [openDemo])
+  const value = useMemo(
+    () => ({ openDemo, openDemoForPlan }),
+    [openDemo, openDemoForPlan],
+  )
 
   return (
     <DemoContext.Provider value={value}>
       {children}
-      <DemoDialog open={open} onClose={closeDemo} />
+      <DemoDialog open={open} onClose={closeDemo} planName={planName} />
     </DemoContext.Provider>
   )
 }
 
 const SUBSCRIBER_OPTIONS = [
-  'Di bawah 1.000 pelanggan',
-  '1.000 – 10.000 pelanggan',
-  '10.000 – 50.000 pelanggan',
-  'Di atas 50.000 pelanggan',
+  'Di bawah 250 pelanggan',
+  '250 – 1.000 pelanggan',
+  '1.000 – 5.000 pelanggan',
+  'Di atas 5.000 pelanggan',
 ]
+
+const PLAN_SUBSCRIBER_DEFAULT: Record<string, string> = {
+  Rintis: SUBSCRIBER_OPTIONS[0],
+  Tumbuh: SUBSCRIBER_OPTIONS[1],
+  Kendali: SUBSCRIBER_OPTIONS[2],
+  'Skala khusus': SUBSCRIBER_OPTIONS[3],
+}
 
 type DemoDialogProps = {
   open: boolean
   onClose: () => void
+  planName: string | null
 }
 
-function DemoDialog({ open, onClose }: DemoDialogProps) {
+function DemoDialog({ open, onClose, planName }: DemoDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [submitted, setSubmitted] = useState(false)
   const [form, setForm] = useState({
@@ -93,8 +113,13 @@ function DemoDialog({ open, onClose }: DemoDialogProps) {
   }, [open])
 
   useEffect(() => {
-    if (open) setSubmitted(false)
-  }, [open])
+    if (!open) return
+    setSubmitted(false)
+    if (planName && PLAN_SUBSCRIBER_DEFAULT[planName]) {
+      const subscribers = PLAN_SUBSCRIBER_DEFAULT[planName]
+      setForm((current) => ({ ...current, subscribers }))
+    }
+  }, [open, planName])
 
   useEffect(() => {
     if (!submitted) return
@@ -154,7 +179,14 @@ function DemoDialog({ open, onClose }: DemoDialogProps) {
           </h2>
           <p className="mt-4 max-w-[42ch] text-[0.9375rem] leading-relaxed text-mute">
             Permintaan demo untuk{' '}
-            <span className="font-medium text-ink">{form.isp || 'ISP Anda'}</span>{' '}
+            <span className="font-medium text-ink">{form.isp || 'ISP Anda'}</span>
+            {planName ? (
+              <>
+                {' '}
+                pada paket{' '}
+                <span className="font-medium text-ink">{planName}</span>
+              </>
+            ) : null}{' '}
             sudah tercatat di pratinjau ini. Pada implementasi produksi, data
             akan diteruskan ke CRM atau email bisnis tim Kontrolin.
           </p>
@@ -196,6 +228,16 @@ function DemoDialog({ open, onClose }: DemoDialogProps) {
             Isi data singkat ISP Anda. Kami siapkan sesi 30 menit yang
             disesuaikan dengan skala jaringan dan alur kerja tim Anda.
           </p>
+
+          {planName ? (
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-signal/20 bg-signal-soft px-3 py-1.5 font-mono text-[10px] font-medium tracking-[0.06em] text-signal-deep uppercase">
+              <span
+                className="size-1.5 rounded-full bg-signal"
+                aria-hidden="true"
+              />
+              Paket yang diminati: {planName}
+            </div>
+          ) : null}
 
           <form className="mt-7 grid gap-5" onSubmit={handleSubmit}>
             <div className="grid gap-5 sm:grid-cols-2">

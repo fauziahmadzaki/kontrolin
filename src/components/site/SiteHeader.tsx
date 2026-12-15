@@ -15,7 +15,7 @@ const NAV_ITEMS = [
   { label: 'Keunggulan', hash: 'keunggulan' },
   { label: 'Alur Kerja', hash: 'alur-kerja' },
   { label: 'Integrasi', hash: 'integrasi' },
-  { label: 'Kontak', hash: 'kontak' },
+  { label: 'Paket', hash: 'paket' },
 ] as const
 
 type SiteHeaderProps = {

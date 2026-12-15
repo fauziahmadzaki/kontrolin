@@ -5,6 +5,7 @@ import { FinalCta } from '#/components/home/FinalCta'
 import { Hero } from '#/components/home/Hero'
 import { ModulesSection } from '#/components/home/ModulesSection'
 import { PartnerSection } from '#/components/home/PartnerSection'
+import { PricingSection } from '#/components/home/PricingSection'
 import { WorkflowSection } from '#/components/home/WorkflowSection'
 import { SiteFooter } from '#/components/site/SiteFooter'
 import { SiteHeader } from '#/components/site/SiteHeader'
@@ -41,6 +42,7 @@ function HomePage() {
         <PartnerSection />
         <ModulesSection activeId={activeModule} onChange={setActiveModule} />
         <WorkflowSection />
+        <PricingSection />
         <FinalCta />
       </main>
       <SiteFooter onSelectModule={selectModule} />

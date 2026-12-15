@@ -93,8 +93,8 @@ bawah.
 | Elemen referensi | Keputusan untuk Kontrolin |
 | --- | --- |
 | Hero gelap sinematik + horizon biru | Menjadi momen tanda tangan merek: `hero-horizon` di hero, CTA penutup, dan panel masuk. |
-| Headline tengah + badge pill putih | `type-display` 80px (maks), badge "Versi 2.0 — Platform ISP terpadu" dengan titik biru berdenyut. |
-| Tombol gelap + kotak panah putih | Tombol CTA terbelah: label di kiri, keycap putih 32px berisi `ArrowUpRight` di kanan. |
+| Headline tengah + badge pill putih | Headline tengah `type-display` 80px (maks); pil putih dipertahankan untuk CTA hero "Demoin Sekarang" dan badge "Paling populer" di kartu paket. |
+| Tombol gelap + kotak panah putih | CTA utama memakai tombol pil putih besar; ikon `ArrowUpRight` dipakai pada tombol paket, integrasi, dialog, dan tautan aksi. |
 | Strip kepercayaan di atas horizon | "Dipercaya 120+ ISP di seluruh Indonesia" + enam wordmark ISP ilustratif. |
 | Section terang ala majalah | Dua section pertama setelah hero: "Fokus pada hasil, bukan kerumitan." dan "Mengapa ISP terdepan memilih Kontrolin." |
 | Baris fitur `/01` + judul + em dash + hasil kapital | Empat modul Kontrolin, dapat diklik untuk memilih tab modul lalu menggulir ke `#modul`. |
@@ -345,7 +345,7 @@ Basis 4px (skala Tailwind): 1=4, 2=8, 3=12, 4=16, 5=20, 6=24, 8=32, 10=40, 12=48
 
 | Token | Nilai | Penggunaan |
 | --- | --- | --- |
-| `--radius-xs` | 4px | Badge, keycap panah, chip kecil |
+| `--radius-xs` | 4px | Badge, chip kecil, ikon di dalam tombol |
 | `--radius-sm` | 6px | Tombol, input, select, chip integrasi, label peta |
 | `--radius-md` | 10px | Panel kecil, bubble chat, callout batas galat |
 | `--radius-lg` | 14px | Console, kartu besar, panel showcase |
@@ -401,8 +401,7 @@ bergerak otomatis.
 | `animate-menu-in` | 320ms, `translateY(-10px)` + opacity | Menu seluler |
 | `animate-twinkle` | 5s (durasi per bintang 4,8–6,8s) | Bintang hero |
 | `animate-pulse-dot` | 2,4s | Indikator "Data demo" di console |
-| `animate-ping` (bawaan) | 1s | Titik biru pada badge hero |
-| Mikro-interaksi | 150–250ms | Hover tombol, keycap bergeser 2px, garis bawah nav, panah baris |
+| Mikro-interaksi | 150–250ms | Hover tombol, garis bawah nav, panah baris, transisi tab |
 
 **Reduced motion:** `@media (prefers-reduced-motion: reduce)` memangkas semua
 durasi animasi/transisi menjadi 0,01ms; `useReveal` tidak menyembunyikan elemen;
@@ -443,7 +442,7 @@ v4; kelas yang dipakai berulang dirangkai di `src/components/ui/styles.ts`.
 ### 9.1 SiteHeader
 
 - **Anatomi:** logo (kiri) · 5 tautan nav mono uppercase (tengah: Modul,
-  Keunggulan, Alur Kerja, Integrasi, Kontak) · `Masuk` + tombol pil putih
+  Keunggulan, Alur Kerja, Integrasi, Paket) · `Masuk` + tombol pil putih
   `Coba gratis` (kanan) · tombol ikon menu (mobile).
 - **Permukaan:** transparan di atas hero; setelah scroll > 12px menjadi
   `bg-ink/95 backdrop-blur-xl border-white/10`. Di halaman non-home selalu solid.
@@ -465,7 +464,7 @@ kelas tombol di halaman.
 | --- | --- | --- |
 | `ink` (default) | `bg-ink text-white`, hover `bg-ink-3` | Aksi utama di latar terang |
 | `paper` | putih + teks ink | Aksi utama di latar gelap |
-| `paperPill` | putih + pil penuh | CTA header "Coba gratis" |
+| `paperPill` | putih + pil penuh | CTA header "Coba gratis" dan CTA hero "Demoin Sekarang" |
 | `ghostDark` | `bg-white/5`, border putih 15%, blur | Aksi sekunder di gelap |
 | `ghostDarkStrong` | `bg-white/8`, border putih 20%, blur | Aksi sekunder di atas horizon/CTA |
 | `ghostLight` | transparan + border `line-2` | Aksi sekunder di terang |
@@ -480,8 +479,8 @@ kelas tombol di halaman.
 - **State:** hover mengubah latar/border/bayangan; aktif `translateY(1px)`;
   fokus ring 2px `signal` offset 3px (di gelap: `#C6DCFF`); disabled opacity 45%
   dan `pointer-events-none`.
-- **Hero CTA:** tombol kaca gelap tinggi 48px, padding kiri 20px, keycap putih
-  32×32px radius 4px berisi `ArrowUpRight`; hover menggeser keycap 2px ke kanan-atas.
+- **Hero CTA:** `paperPill` tinggi 48px, teks 18px bold, padding horizontal 28px,
+  membuka dialog demo. Di bawahnya catatan mono "Demo gratis 7 hari · tanpa komitmen".
 - **Tombol ikon:** `iconButtonClass(tone)` — lingkaran 38px, border 1px; tone
   `light` untuk terang, `dark` untuk gelap. Wajib `aria-label`.
 - **File:** `src/components/ui/styles.ts`.
@@ -490,8 +489,9 @@ kelas tombol di halaman.
 
 - **Badge:** `badgeClass(variant)` — mono 9px, radius 4px, padding 2×6px, lima
   varian semantik (`success`, `warning`, `danger`, `signal`, `neutral`).
-- **Pil putih (hero/DS):** tinggi 28px, radius penuh, mono 10px uppercase
-  tracking 0.08em, dengan titik biru `animate-ping`.
+- **Pil putih:** tinggi 28px, radius penuh, mono 9,5–10px uppercase tracking
+  0.08em, dengan titik biru solid — dipakai untuk "Paling populer" di kartu
+  paket, badge versi di `/design-system`, dan CTA pil putih di hero/header.
 - **Label hasil modul:** mono 10,5–11px, semibold, uppercase, tracking 0.035em,
   dipisahkan em dash dari nama modul.
 - **File:** `src/components/ui/styles.ts`, `src/components/home/DifferenceSection.tsx`.
@@ -504,9 +504,10 @@ bawah di desktop). Di mobile, paragraf turun ke bawah judul dengan jarak 24–32
 
 ### 9.5 Hero
 
-- **Susunan:** badge → display headline (maks 1120px, `text-balance`) → paragraf
-  (maks 600px) → CTA + catatan mono "Demo 30 menit · tanpa komitmen" → strip
-  kepercayaan di dasar.
+- **Susunan:** display headline (maks 1120px, `text-balance`) → paragraf
+  (maks 600px) → CTA pil putih "Demoin Sekarang" + catatan mono "Demo gratis
+  7 hari · tanpa komitmen" → strip kepercayaan di dasar. Tidak memakai badge di
+  atas headline agar fokus langsung ke janji utama.
 - **Latar:** `bg-ink` + `.hero-horizon` (52% tinggi) + garis panduan vertikal
   25/50/75% dalam rail `min(100% − 2×gutter, shell-max − 2×gutter)` + 24 bintang
   kecil (sebagian `sky`).
@@ -612,10 +613,16 @@ menegaskan konektor mengikuti kesiapan integrasi.
 - Backdrop `rgba(6,7,9,.74)` + blur 8px. Animasi `dialog-in`.
 - Header: eyebrow "Jadwalkan demo", judul 2 baris, tombol tutup ikon 38px.
 - Field: Nama lengkap, Nama ISP, Email bisnis, Nomor WhatsApp, Jumlah pelanggan
-  (select). Semua wajib; `autoComplete` dan `inputMode` sesuai.
+  (select: di bawah 250 / 250–1.000 / 1.000–5.000 / di atas 5.000 pelanggan;
+  rentang awal mengikuti paket yang dipilih). Semua wajib; `autoComplete` dan
+  `inputMode` sesuai.
 - State sukses: bulat centang `signal-soft`, sapan nama depan, ringkasan ISP,
   kotak catatan "Pratinjau prototipe · tidak ada data yang dikirim ke server",
   tombol "Selesai".
+- Konteks paket: `useDemo()` menyediakan `openDemo()` dan
+  `openDemoForPlan(planName)`. Saat dibuka dari kartu paket, dialog menampilkan
+  pil `signal-soft` "Paket yang diminati: {nama}" dan menyebut paket tersebut
+  di pesan sukses; `openDemo()` biasa selalu mereset konteks paket.
 - Perilaku: fokus awal ke field pertama, fokus sukses ke tombol "Selesai",
   Escape & klik backdrop menutup, scroll body terkunci dan dipulihkan, form
   direset saat dibuka kembali.
@@ -649,6 +656,80 @@ menegaskan konektor mengikuti kesiapan integrasi.
 Latar `paper`, logo di tengah, eyebrow "404 — Halaman tidak ditemukan", judul
 type-section, satu paragraf, tombol ink kembali ke beranda. Dikonfigurasi sebagai
 `notFoundComponent` di `src/routes/__root.tsx`.
+
+### 9.17 Section paket (`#paket`)
+
+Section harga ditempatkan setelah Alur Kerja + Integrasi dan sebelum CTA
+penutup; tautan nav `Paket` menggantikan `Kontak` agar navigasi tetap lima item.
+Seluruh konten berasal dari `src/content/plans.ts`.
+
+**Struktur**
+1. Header editorial: eyebrow "Paket" + `type-section` "Pilih tingkat kendali
+   sesuai skala jaringan." (kiri, 7 kolom) dan paragraf pengantar maks 44ch
+   (kanan, 5 kolom, sejajar bawah).
+2. Tiga kartu paket (`article`) dalam grid 3 kolom mulai `lg`, stack di bawahnya:
+   - **Rintis** — `/01`, Rp 150.000/bulan, hingga 250 pelanggan aktif, target
+     RT/RW Net & ISP pemula. Kartu `surface` + border `line`.
+   - **Tumbuh** — `/02`, Rp 500.000/bulan, hingga 1.000 pelanggan aktif, target
+     ISP berkembang. **Kartu gelap** `ink` + glow radial biru di kanan bawah,
+     pil putih "Paling populer" dengan titik `signal`, bayangan
+     `0 32px 70px -32px rgba(11,12,14,.55)`. Ditandai `featured: true`.
+   - **Kendali** — `/03`, Rp 1.500.000/bulan, hingga 5.000 pelanggan aktif,
+     target ISP multi-area. Kartu `surface` + border `line`.
+3. Anatomi kartu: nomor mono → nama paket 28px medium tracking −0.035em →
+   audiens 13px → harga `clamp(2rem, 2.7vw, 2.5rem)` tabular + `/bulan` →
+   baris batas pelanggan berwarna `signal-deep`/`sky` dengan titik penanda →
+   garis rambut → ringkasan → label mono "Termasuk" / "Semua fitur X, ditambah:"
+   → daftar fitur dengan centang bulat 18px → CTA lebar penuh (Rintis/Kendali
+   `ink`; Tumbuh `paper` di kartu gelap) → catatan mono "Demo gratis 7 hari ·
+   tanpa komitmen". Tombol didorong ke dasar kartu dengan `mt-auto` agar ketiga
+   CTA sejajar.
+4. **Matriks perbandingan** (`#bandingkan`): tabel semantik 4 kolom (Fitur +
+   tiga paket), header paket memuat harga ringkas dan batas pelanggan; kolom
+   Tumbuh diberi latar `signal-soft` 45–70% dan label "Populer".
+   - 4 grup: Operasional inti, Pembayaran & komunikasi, Jaringan & lapangan,
+     Skala & dukungan; total 19 baris.
+   - Nilai sel: `true` → centang bulat 18px + teks `sr-only` "Termasuk";
+     `false` → ikon minus + teks `sr-only` "Tidak termasuk"; string → teks
+     singkat (mis. "Hingga 5 router", "Dunning + otomasi penuh").
+   - Kolom fitur `sticky left-0` dengan latar `surface` dan border kanan;
+     lebar 144px (mobile) → 200px (`sm`) → 30% (`lg`); tabel `min-w-[660px]`
+     (`lg`: 840px). Pembungkus gulir memakai `overflow-x-auto`,
+     `[contain:paint]` (mencegah tabel melebarkan scrollWidth halaman), dan
+     `role="region"` + `aria-label` + `tabIndex=0`.
+   - Di mobile, pengguna melihat kolom fitur + satu kolom paket dan dapat
+     menggeser horizontal; keterangan di atas tabel menjelaskan hal ini.
+5. **Callout skala khusus:** kartu `surface` bergaris dengan eyebrow "Skala
+   khusus", judul "Lebih dari 5.000 pelanggan atau butuh integrasi khusus?",
+   dan tombol `ghostLight` "Diskusikan paket khusus" (dialog membawa konteks
+   "Skala khusus"). Bukan kartu paket keempat.
+6. **Catatan kaki:** mono 10px uppercase `mute-2`: "Harga per bulan, belum
+   termasuk PPN. Batas pelanggan dihitung dari pelanggan aktif."
+
+**Aturan konten paket**
+- Tiga paket utama: Rintis, Tumbuh, Kendali; harga efektif per pelanggan turun
+  Rp 600 → Rp 500 → Rp 300 per bulan.
+- Fitur inti (manajemen pelanggan, automated billing, ticketing, work order,
+  payment gateway, WhatsApp gateway) tersedia di semua paket dengan kedalaman
+  berbeda; WebGIS Homepass, integrasi OLT, dan monitoring jaringan baru muncul
+  di Tumbuh; otomasi penuh, API/webhook, NOC, audit log, dan portal branding
+  sendiri ada di Kendali.
+- Format harga selalu `Rp 150.000` (tanpa spasi ribuan lain) diikuti `/bulan`;
+  batas pelanggan memakai pemisah titik (`1.000`, `5.000`).
+- Semua CTA paket membuka `DemoDialog` dengan konteks paket; tidak ada checkout
+  atau pembayaran langsung di prototipe ini.
+
+**Aksesibilitas**
+- Tabel memakai `<caption class="sr-only">`, `scope="col"`, `scope="row"`,
+  `scope="colgroup"`, dan teks tersembunyi untuk sel ikon.
+- Pembungkus tabel dapat difokuskan dan diberi label; fokus ring mengikuti
+  aturan global.
+- Kartu memakai heading `h3`; tombol memuat nama paket sehingga jelas saat
+  dibacakan pembaca layar.
+- `data-reveal` + `useReveal` memberi stagger 0/80/160ms pada kartu.
+
+**File:** `src/content/plans.ts`, `src/components/home/PricingSection.tsx`
+(dipasang di `src/routes/index.tsx`).
 
 ---
 
@@ -1012,9 +1093,12 @@ beberapa lapisan gradien, topeng, dan transformasi perspektif.
 | `src/components/home/PartnerSection.tsx` | Mengapa Kontrolin + metrik |
 | `src/components/home/ModulesSection.tsx` | Tab modul, copy aktif, console |
 | `src/components/home/WorkflowSection.tsx` | Alur kerja + integrasi |
+| `src/components/home/PricingSection.tsx` | Kartu paket, matriks fitur, callout skala khusus |
 | `src/components/home/FinalCta.tsx` | CTA penutup + horizon |
 | `src/components/console/*` | `ConsoleShell`, `ModuleConsole`, empat preview, `consoleClasses.ts` |
 | `src/content/modules.ts` | Data empat modul (nama, hasil, deskripsi, fitur) |
+| `src/content/plans.ts` | Paket, harga, batas pelanggan, dan matriks fitur |
+| `vite.config.ts`, `vercel.json` | Konfigurasi build Nitro + preset framework Vercel |
 | `src/hooks/useReveal.ts` | Scroll reveal progresif |
 | `src/routes/__root.tsx` | Dokumen HTML, meta, `DemoProvider`, 404 |
 | `src/routes/index.tsx` | Landing page + state modul aktif |
@@ -1030,9 +1114,12 @@ beberapa lapisan gradien, topeng, dan transformasi perspektif.
    jangan menulis string kelas panjang berulang di halaman.
 4. Konten modul diubah di `src/content/modules.ts`; tab, baris keunggulan,
    footer, dan kartu design system akan mengikuti.
-5. Hindari hex arbitrer di TSX halaman; bila terpaksa (mis. warna peta
+5. Paket, harga, batas pelanggan, dan matriks fitur diubah di
+   `src/content/plans.ts`; kartu paket, tabel perbandingan, dan dialog demo
+   mengikuti secara otomatis.
+6. Hindari hex arbitrer di TSX halaman; bila terpaksa (mis. warna peta
    ilustratif), catat di komponen console dan pertimbangkan menjadi token.
-6. Jangan mengedit `src/routeTree.gen.ts`; file dibuat oleh plugin TanStack
+7. Jangan mengedit `src/routeTree.gen.ts`; file dibuat oleh plugin TanStack
    Router saat dev/build.
 
 ### 14.6 Perintah
@@ -1040,10 +1127,15 @@ beberapa lapisan gradien, topeng, dan transformasi perspektif.
 ```bash
 npm install
 npm run dev         # http://localhost:3000
-npm run build       # build client + SSR ke dist/
+npm run build       # build client + SSR + output Nitro (.output/)
 npm run preview     # pratinjau build produksi
 npm run typecheck   # tsc --noEmit
 ```
+
+Deploy Vercel: `vite.config.ts` memakai `@tanstack/react-start/plugin/vite`,
+`nitro()` dari `nitro/vite`, dan `@vitejs/plugin-react`; `vercel.json` menetapkan
+`framework: "tanstack-start"`. Import repo di Vercel, biarkan `npm run build`,
+lalu deploy — Nitro menangani preset Vercel Functions secara otomatis.
 
 ### 14.7 Checklist sebelum produksi
 
@@ -1052,6 +1144,11 @@ npm run typecheck   # tsc --noEmit
 - [ ] Ganti angka ilustratif & wordmark fiktif dengan data serta logo berizin.
 - [ ] Aktifkan konektor nyata (MikroTik, FreeRADIUS, QRIS, WhatsApp, dll.) atau
       sesuaikan daftar integrasi dengan yang benar-benar tersedia.
+- [ ] Konfirmasi harga, batas pelanggan, PPN, dan ketersediaan fitur di
+      `src/content/plans.ts`; samakan istilah "Demo gratis 7 hari" dan "sesi
+      30 menit" di seluruh copy sebelum publikasi.
+- [ ] Verifikasi deploy Vercel (preview + production) dan tambahkan domain
+      `kontrolin.id`.
 - [ ] Tambahkan halaman legal (kebijakan privasi, syarat layanan), OG image, dan
       sitemap.
 - [ ] Uji dengan pembaca layar (NVDA/VoiceOver) dan keyboard-only.
@@ -1082,6 +1179,7 @@ npm run typecheck   # tsc --noEmit
 | Versi | Tanggal | Perubahan |
 | --- | --- | --- |
 | 1.0 | 15 Desember 2026 | Rilis awal design system: token Tailwind CSS v4, logo, palet, tipografi, komponen, pola console empat modul, halaman `/`, `/design-system`, `/masuk`, dan dokumentasi ini. Arah visual diadaptasi dari referensi landing page gelap–terang bergaya editorial dengan horizon biru listrik. |
+| 1.1 | 15 Desember 2026 | Section paket `#paket`: Rintis (Rp 150.000), Tumbuh (Rp 500.000, unggulan), Kendali (Rp 1.500.000), matriks 19 fitur, callout skala khusus, konteks paket di dialog demo, nav `Paket`, serta konfigurasi build Nitro/Vercel (`vercel.json`). CTA hero disederhanakan menjadi tombol pil putih "Demoin Sekarang". |
 
 **Sumber acuan kode:** `src/styles.css` · `src/components/ui/styles.ts` · `/design-system`.
 Bila dokumen dan kode berbeda, perlakukan kode sebagai implementasi berjalan dan

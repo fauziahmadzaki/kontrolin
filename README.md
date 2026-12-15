@@ -21,6 +21,7 @@ dilihat di route `/design-system`.
 | Font | Geist Variable + Geist Mono Variable (self-hosted via `@fontsource-variable`) |
 | Ikon | `lucide-react` |
 | Build | Vite 8 |
+| Deploy | Vercel + Nitro (`nitro/vite`, `vercel.json`) |
 
 ## Menjalankan
 
@@ -36,7 +37,7 @@ npm run typecheck
 
 | Route | Isi |
 | --- | --- |
-| `/` | Landing page: hero horizon, keunggulan, metrik, modul interaktif dengan empat console preview, alur kerja, integrasi, CTA, footer |
+| `/` | Landing page: hero horizon, keunggulan, metrik, modul interaktif dengan empat console preview, alur kerja, integrasi, paket harga, CTA, footer |
 | `/design-system` | Living style guide: prinsip, palet, tipografi, komponen, implementasi |
 | `/masuk` | Halaman masuk (pratinjau, belum terhubung autentikasi) |
 
@@ -53,9 +54,10 @@ src/
 │  ├─ brand/Logo.tsx       # monogram K + wordmark
 │  ├─ ui/styles.ts         # komposisi kelas Tailwind (tombol, badge, field, dialog)
 │  ├─ site/                # SiteHeader, SiteFooter, DemoDialog (form demo)
-│  ├─ home/                # Hero, DifferenceSection, PartnerSection, ModulesSection, WorkflowSection, FinalCta
+│  ├─ home/                # Hero, DifferenceSection, PartnerSection, ModulesSection, WorkflowSection, PricingSection, FinalCta
 │  └─ console/             # ConsoleShell + preview Billing, Work Order, Homepass, Support
 ├─ content/modules.ts      # konten empat modul (dipakai di banyak section)
+├─ content/plans.ts        # paket harga, batas pelanggan, dan matriks fitur
 ├─ hooks/useReveal.ts      # scroll reveal progresif (menghormati reduced motion)
 └─ styles.css              # @theme, @layer base, @utility, artwork horizon
 ```
@@ -82,8 +84,12 @@ src/
   navigasi keyboard (panah kiri/kanan, Home, End); konten console ikut berganti.
 - Baris di section "Yang membedakan kami" dan tautan modul di footer memilih tab
   modul yang sesuai lalu menggulir ke `#modul`.
-- Tombol CTA membuka dialog demo (`<dialog>` native): focus trap, Escape,
-  klik backdrop, validasi field, dan state sukses.
+- Tombol CTA paket (`Rintis`, `Tumbuh`, `Kendali`, atau `Skala khusus`) membuka
+  dialog demo (`<dialog>` native) sambil membawa konteks paket yang dipilih;
+  dialog mendukung focus trap, Escape, klik backdrop, validasi field, dan state
+  sukses.
+- Tabel perbandingan paket di `#bandingkan` dapat digulir horizontal dengan
+  kolom fitur yang tetap terlihat (sticky) di layar kecil.
 - Scroll reveal dan animasi dinonaktifkan secara otomatis saat
   `prefers-reduced-motion: reduce`.
 
@@ -97,4 +103,15 @@ src/
   strip metrik).
 - Penyebutan integrasi (MikroTik, FreeRADIUS, QRIS, dsb.) adalah rencana
   konektor, bukan integrasi yang sudah aktif.
+- Harga, batas pelanggan, dan pembagian fitur di `src/content/plans.ts` adalah
+  draf komersial yang mudah diubah; harga ditampilkan per bulan dan belum
+  termasuk PPN. Pastikan setiap fitur yang dijanjikan sudah tersedia sebelum
+  dipublikasikan.
 - Email `halo@kontrolin.id` dan domain digunakan sebagai placeholder merek.
+
+## Deploy ke Vercel
+
+Project memakai Nitro Vite plugin (`nitro/vite`) dan `vercel.json` dengan
+framework `tanstack-start`, mengikuti dokumentasi TanStack Start on Vercel.
+Import repository ke Vercel, biarkan build command `npm run build`, lalu deploy.
+Tidak ada environment variable yang dibutuhkan untuk versi statis ini.

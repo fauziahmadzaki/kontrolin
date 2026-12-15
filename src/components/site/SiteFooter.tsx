@@ -97,6 +97,14 @@ export function SiteFooter({ onSelectModule }: SiteFooterProps) {
                   </a>
                 </li>
                 <li>
+                  <a
+                    href={sectionHref('paket')}
+                    className="transition-colors hover:text-white"
+                  >
+                    Paket
+                  </a>
+                </li>
+                <li>
                   <button
                     type="button"
                     className="text-left transition-colors hover:text-white"

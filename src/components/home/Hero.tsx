@@ -1,8 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { ArrowUpRight } from 'lucide-react'
 import { useDemo } from '#/components/site/DemoDialog'
+import { buttonClass } from '#/components/ui/styles'
 import { cn } from '#/lib/cn'
-import { buttonClass } from '../ui/styles'
 
 type Star = {
   x: number
@@ -228,10 +227,7 @@ export function Hero() {
 
       <div className="shell relative z-10 flex min-h-svh flex-col">
         <div className="flex flex-1 flex-col items-center justify-center px-1 pt-[calc(var(--header-h)+2.5rem)] pb-14 text-center lg:pb-20">
-          <div className="animate-hero-in">
-          </div>
-
-          <h1 className="type-display mt-7 max-w-[1120px] animate-hero-in text-balance text-white [animation-delay:90ms] sm:mt-8">
+          <h1 className="type-display max-w-[1120px] animate-hero-in text-balance text-white">
             Satu sistem untuk kendalikan{' '}
             <br className="hidden md:block" />
             seluruh bisnis ISP Anda.
@@ -243,19 +239,16 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex animate-hero-in flex-col items-center gap-4 [animation-delay:250ms]">
-              <button
-                type="button"
-                className={buttonClass({
-                  variant: 'paperPill',
-                  className: 'h-12 w-full text-lg font-bold',
-                })}
-                onClick={() => {
-                  
-                }}
-              >
-                Demoin Sekarang
-                {/* <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /> */}
-              </button>
+            <button
+              type="button"
+              className={buttonClass({
+                variant: 'paperPill',
+                className: 'h-12 w-full px-7 text-lg font-bold',
+              })}
+              onClick={openDemo}
+            >
+              Demoin Sekarang
+            </button>
             <p className="font-mono text-[9.5px] tracking-[0.1em] text-white/70 uppercase [text-shadow:0_1px_10px_rgba(2,16,62,0.45)]">
               Demo gratis 7 hari · tanpa komitmen
             </p>

@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { useDemo } from '#/components/site/DemoDialog'
 import { cn } from '#/lib/cn'
+import { buttonClass } from '../ui/styles'
 
 type Star = {
   x: number
@@ -228,13 +229,6 @@ export function Hero() {
       <div className="shell relative z-10 flex min-h-svh flex-col">
         <div className="flex flex-1 flex-col items-center justify-center px-1 pt-[calc(var(--header-h)+2.5rem)] pb-14 text-center lg:pb-20">
           <div className="animate-hero-in">
-            <span className="inline-flex h-7 items-center gap-2 rounded-full bg-white px-3 font-mono text-[10px] font-medium tracking-[0.08em] text-ink uppercase shadow-[0_1px_0_rgba(255,255,255,0.4)]">
-              <span className="relative flex size-1.5" aria-hidden="true">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-60" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-signal" />
-              </span>
-              Versi 2.0 — Platform ISP terpadu
-            </span>
           </div>
 
           <h1 className="type-display mt-7 max-w-[1120px] animate-hero-in text-balance text-white [animation-delay:90ms] sm:mt-8">
@@ -249,18 +243,21 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex animate-hero-in flex-col items-center gap-4 [animation-delay:250ms]">
-            <button
-              type="button"
-              onClick={openDemo}
-              className="group/btn inline-flex h-12 items-center justify-center gap-4 rounded-sm border border-white/15 bg-white/5 pr-1.5 pl-5 text-sm font-medium text-white backdrop-blur-md transition-[background-color,border-color] duration-200 ease-out hover:border-white/30 hover:bg-white/10"
-            >
-              Mulai sekarang
-              <span className="grid size-8 place-items-center rounded-xs bg-white text-ink transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
-                <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-              </span>
-            </button>
+              <button
+                type="button"
+                className={buttonClass({
+                  variant: 'paperPill',
+                  className: 'h-12 w-full text-lg font-bold',
+                })}
+                onClick={() => {
+                  
+                }}
+              >
+                Demoin Sekarang
+                {/* <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /> */}
+              </button>
             <p className="font-mono text-[9.5px] tracking-[0.1em] text-white/70 uppercase [text-shadow:0_1px_10px_rgba(2,16,62,0.45)]">
-              Demo 30 menit · tanpa komitmen
+              Demo gratis 7 hari · tanpa komitmen
             </p>
           </div>
         </div>
